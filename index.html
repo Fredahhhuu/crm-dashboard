@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CRM 销售线索数据呈现仪表盘 — 数据驱动决策，实时交互分析">
+<meta property="og:title" content="CRM 销售线索仪表盘">
+<meta property="og:description" content="数据驱动决策 · 实时交互分析">
+<title>CRM 销售线索仪表盘</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111'/><text x='50%25' y='54%25' text-anchor='middle' dy='.1em' font-family='system-ui' font-size='18' font-weight='700' fill='%23fff'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="xlsx.full.min.js"></script>
+<link rel="stylesheet" href="crm-dashboard.css">
+</head>
+<body>
+<main class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div>
+      <h1>CRM 销售线索仪表盘</h1>
+      <p class="subtitle">数据驱动决策 &middot; 实时交互分析</p>
+    </div>
+    <nav class="header-actions">
+      <div class="filter-area">
+        <span class="filter-label">时间范围</span>
+        <div class="date-range" id="date-range">
+          <input type="date" id="date-start" class="date-input" aria-label="开始日期">
+          <span class="date-separator">至</span>
+          <input type="date" id="date-end" class="date-input" aria-label="结束日期">
+        </div>
+        <button class="apply-btn" onclick="applyDateRange()">筛选</button>
+        <button class="reset-btn" onclick="resetDateRange()">全部</button>
+      </div>
+      <div class="upload-area">
+        <span id="current-file" class="file-name">销售线索对象导出结果_20260617115447026.xlsx</span>
+        <label class="upload-label" for="file-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          上传
+        </label>
+        <input type="file" id="file-input" accept=".xlsx,.xls">
+      </div>
+    </nav>
+  </header>
+
+  <!-- Summary Cards -->
+  <section class="summary-grid" id="summary-cards">
+    <article class="summary-card"><span class="label">线索总数</span><span class="value" id="sum-total">--</span></article>
+    <article class="summary-card"><span class="label">已转换</span><span class="value" id="sum-converted">--</span></article>
+    <article class="summary-card"><span class="label">A 级线索</span><span class="value" id="sum-a">--</span></article>
+    <article class="summary-card"><span class="label">B 级线索</span><span class="value" id="sum-b">--</span></article>
+    <article class="summary-card"><span class="label">AB 类占比（已评级）</span><span class="value" id="sum-ab">--</span></article>
+    <article class="summary-card"><span class="label">线索池数量</span><span class="value" id="sum-pools">--</span></article>
+  </section>
+
+  <!-- Source Analysis -->
+  <section class="section">
+    <h2>询盘来源分析</h2>
+    <div class="charts-row">
+      <div class="table-wrap" id="source-table"></div>
+      <div class="chart-wrap"><canvas id="sourcePieChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- Project Breakdown -->
+  <section class="section">
+    <h2>分项目来源统计</h2>
+    <div id="project-breakdown"></div>
+  </section>
+
+  <!-- Rating Analysis -->
+  <section class="section">
+    <h2>线索评级分析</h2>
+    <div id="rating-highlight"></div>
+    <div class="charts-row">
+      <div class="table-wrap" id="rating-table"></div>
+      <div class="chart-wrap"><canvas id="ratingBarChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- Pool Analysis -->
+  <section class="section">
+    <h2>线索池区域归属</h2>
+    <div class="pools-grid">
+      <div class="table-wrap" id="pool-table"></div>
+      <div class="chart-wrap"><canvas id="poolPieChart"></canvas></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="default-raw-data.js"></script>
+<script src="crm-dashboard.js"></script>
+</body>
+</html>
